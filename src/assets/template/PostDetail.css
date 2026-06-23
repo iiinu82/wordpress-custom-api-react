@@ -1,0 +1,158 @@
+@charset "utf-8";
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body {
+  color: #1f1f1f;
+}
+
+.post-detail-layout {
+  width: min(1200px, calc(100% - 40px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 40px;
+  margin: 80px auto;
+}
+
+.post-detail {
+  width: auto;
+  margin: 0;
+}
+
+.post-detail .post-title {
+  font-size: 30px;
+  color: rgb(0, 145, 186);
+}
+
+.top-area {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.toy-main-image {
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+  margin-left: 30px;
+}
+
+.toy-info {
+  width: 100%;
+  max-width: 400px;
+  margin: 30px 0;
+  border-top: 1px solid #ddd;
+}
+
+.toy-info > div {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+}
+
+.toy-info dt {
+  width: 120px;
+  padding: 14px 16px;
+
+  font-weight: bold;
+}
+
+.toy-info dd {
+  flex: 1;
+  margin: 0;
+  padding: 14px 16px;
+}
+
+.toy-description {
+  background-color: #fffddf;
+  padding: 15px 30px;
+  border: 3px solid rgb(203, 203, 5);
+}
+
+.toy-description p {
+  font-size: 13px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+.post-sidebar {
+  position: sticky;
+  top: 30px;
+  height: fit-content;
+  background-image: linear-gradient(
+    90deg,
+    rgba(115, 248, 224, 0.49),
+    rgba(110, 190, 255, 0.501)
+  );
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+
+.post-sidebar-title {
+  font-size: 22px;
+  margin: 0 0 12px;
+  font-weight: bold;
+}
+
+.post-sidebar-list {
+  display: grid;
+  gap: 5px;
+}
+
+.post-sidebar-link {
+  display: block;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.back-to-list {
+  display: inline-block;
+  margin-bottom: 32px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.back-to-list:hover {
+  opacity: 0.6;
+}
+
+@media (max-width: 1000px) {
+  .post-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .post-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .toy-main-image {
+    width: 250px;
+    height: 250px;
+    margin-left: 0;
+  }
+  .toy-info dt {
+    width: 88px;
+    padding: 14px 12px;
+  }
+  .toy-info dd {
+    padding: 14px 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .top-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .toy-main-image {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+  }
+}

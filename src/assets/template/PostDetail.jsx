@@ -1,0 +1,113 @@
+import { useEffect, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import "./PostDetail.css";
+
+function PostDetail({ posts }) {
+  const { postId } = useParams();
+  const [searchParams] = useSearchParams();
+  const searchWord = searchParams.get("q") || "";
+  const [post, setPost] = useState(null);
+  const [image, setImage] = useState(null);
+
+  useEffect(() => {
+    fetch(`https://huku82.net/portfolio/wp-json/wp/v2/toy/${postId}?_embed`)
+      .then((response) => response.json())
+      .then((data) => {
+        setPost(data);
+      });
+  }, [postId]);
+
+  useEffect(() => {
+    if (!post?.acf?.pic1) return;
+
+    fetch(`https://huku82.net/portfolio/wp-json/wp/v2/media/${post.acf.pic1}`)
+      .then((response) => response.json())
+      .then((data) => {
+        setImage(data);
+      });
+  }, [post]);
+
+  if (!post) {
+    return <p>読み込み中です。</p>;
+  }
+
+  const acf = post.acf || {};
+
+  const sidePosts = posts.filter((item) => {
+    const title = item.title.rendered.toLowerCase();
+
+    const matchesSearch = title.includes(searchWord.toLowerCase());
+    const isNotCurrentPost = item.id !== Number(postId);
+
+    return matchesSearch && isNotCurrentPost;
+  });
+
+  return (
+    <div className="post-detail-layout">
+      <article className="post-detail">
+        <Link
+          className="back-to-list"
+          to={`/wordpress?q=${encodeURIComponent(searchWord)}`}
+        >
+          ← 一覧へ戻る
+        </Link>
+
+        <h1 className="post-title">{post.title.rendered}</h1>
+        <div className="top-area">
+          {image && (
+            <img
+              className="toy-main-image"
+              src={image.source_url}
+              alt={image.alt_text || post.title.rendered}
+            />
+          )}
+
+          <dl className="toy-info">
+            <div>
+              <dt>価格</dt>
+              <dd>{acf.price}円</dd>
+            </div>
+
+            <div>
+              <dt>発売日</dt>
+              <dd>{acf["release-date"]}</dd>
+            </div>
+
+            <div>
+              <dt>対象年齢</dt>
+              <dd>{acf["target-age"]}</dd>
+            </div>
+          </dl>
+        </div>
+
+        {acf.description && (
+          <section className="toy-description">
+            <h2>商品説明</h2>
+            <p>{acf.description}</p>
+          </section>
+        )}
+      </article>
+
+      {/* サイドバー */}
+      <aside className="post-sidebar">
+        <p className="post-sidebar-title">
+          {searchWord ? `「${searchWord}」の検索結果` : "記事一覧"}
+        </p>
+
+        <div className="post-sidebar-list">
+          {sidePosts.map((item) => (
+            <Link
+              className="post-sidebar-link"
+              to={`/wordpress/${item.id}?q=${encodeURIComponent(searchWord)}`}
+              key={item.id}
+            >
+              {item.title.rendered}
+            </Link>
+          ))}
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+export default PostDetail;
