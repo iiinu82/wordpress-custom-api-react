@@ -2,12 +2,13 @@ import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import "./PostDetail.css";
 
-function PostDetail({ posts }) {
+function PostDetail({ posts, cartItems, setCartItems }) {
   const { postId } = useParams();
   const [searchParams] = useSearchParams();
   const searchWord = searchParams.get("q") || "";
   const [post, setPost] = useState(null);
   const [image, setImage] = useState(null);
+  const [addQuantity, setAddQuantity] = useState(1);
 
   useEffect(() => {
     fetch(`https://huku82.net/portfolio/wp-json/wp/v2/toy/${postId}?_embed`)
@@ -42,6 +43,50 @@ function PostDetail({ posts }) {
     return matchesSearch && isNotCurrentPost;
   });
 
+  const handleIncrease = () => setAddQuantity((prev) => prev + 1);
+
+  const handleDecrease = () => {
+    if (addQuantity > 1) {
+      setAddQuantity((prev) => prev - 1);
+    }
+  };
+
+  // カートに追加する
+  const handleAddToCart = () => {
+    // すでにカートにあるアイテムと今入れるアイテムが同じならexistingItemとする
+    const existingItem = cartItems.find((cartItem) => {
+      return cartItem.id === post.id;
+    });
+
+    if (existingItem) {
+      // すでにカートにある商品なら、個数だけ増やす
+      setCartItems(
+        cartItems.map((cartItem) => {
+          if (cartItem.id === post.id) {
+            return {
+              ...cartItem,
+              quantity: cartItem.quantity + addQuantity,
+            };
+          }
+
+          return cartItem;
+        }),
+      );
+    } else {
+      // 初めて追加する商品なら、商品情報ごと追加する
+      setCartItems([
+        ...cartItems,
+        {
+          id: post.id,
+          title: post.title.rendered,
+          price: Number(acf.price),
+          image: image?.source_url,
+          quantity: addQuantity,
+        },
+      ]);
+    }
+  };
+
   return (
     <div className="post-detail-layout">
       <article className="post-detail">
@@ -51,6 +96,24 @@ function PostDetail({ posts }) {
         >
           ← 一覧へ戻る
         </Link>
+
+        {/* カートエリア */}
+        <div className="cart-area">
+          <div className="quantity-control">
+            <button onClick={handleDecrease}>-</button>
+            <p>{addQuantity}</p>
+            <button onClick={handleIncrease}>+</button>
+          </div>
+
+          <button className="add-cart-button" onClick={handleAddToCart}>
+            <i className="fa-solid fa-cart-arrow-down cart-icon"></i>
+            カートに追加
+          </button>
+
+          <Link to="/wordpress/cart" className="cart-page-link">
+            カートを見る
+          </Link>
+        </div>
 
         <h1 className="post-title">{post.title.rendered}</h1>
         <div className="top-area">
