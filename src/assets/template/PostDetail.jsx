@@ -40,9 +40,10 @@ function PostDetail({ posts, cartItems, setCartItems }) {
     const title = item.title.rendered.toLowerCase();
 
     const matchesSearch = title.includes(searchWord.toLowerCase());
-    const isNotCurrentPost = item.id !== Number(postId);
+    // const isNotCurrentPost = item.id !== Number(postId);
 
-    return matchesSearch && isNotCurrentPost;
+    return matchesSearch;
+    // && isNotCurrentPost;
   });
 
   const handleIncrease = () => setAddQuantity((prev) => prev + 1);
@@ -166,7 +167,7 @@ function PostDetail({ posts, cartItems, setCartItems }) {
       {/* サイドバー */}
       <aside className="post-sidebar">
         <p className="post-sidebar-title">
-          {searchWord ? `「${searchWord}」の検索結果` : "記事一覧"}
+          {searchWord ? `「${searchWord}」の検索結果` : "商品一覧"}
         </p>
 
         <div className="post-sidebar-list">

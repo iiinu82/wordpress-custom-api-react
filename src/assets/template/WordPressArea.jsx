@@ -48,7 +48,7 @@ function WordPressArea({ posts }) {
         <input
           type="text"
           className="search-input"
-          placeholder="記事を検索"
+          placeholder="商品を検索"
           value={searchWord}
           onChange={(e) => setSearchWord(e.target.value)}
         />
