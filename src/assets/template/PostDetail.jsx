@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import "./PostDetail.css";
+import { toast } from "react-toastify";
 
 function PostDetail({ posts, cartItems, setCartItems }) {
   const { postId } = useParams();
@@ -15,6 +16,7 @@ function PostDetail({ posts, cartItems, setCartItems }) {
       .then((response) => response.json())
       .then((data) => {
         setPost(data);
+        setAddQuantity(1);
       });
   }, [postId]);
 
@@ -85,6 +87,16 @@ function PostDetail({ posts, cartItems, setCartItems }) {
         },
       ]);
     }
+    toast.success(
+      <>
+        <i className="fa-solid fa-cart-shopping toast-cart-icon"></i>
+        {post.title.rendered}をカートに{addQuantity}個追加しました
+      </>,
+      {
+        icon: false,
+      },
+    );
+    // setAddQuantity(1);
   };
 
   return (

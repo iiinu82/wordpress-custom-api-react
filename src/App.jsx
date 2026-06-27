@@ -5,6 +5,9 @@ import PostDetail from "./assets/template/PostDetail";
 import WordPressArea from "./assets/template/WordPressArea";
 import { Routes, Route } from "react-router-dom";
 import Cart from "./assets/template/Cart";
+// トースト（自動で消えるアラート窓）
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function App() {
   const [posts, setPosts] = useState([]);
@@ -39,6 +42,15 @@ function App() {
           element={<Cart cartItems={cartItems} setCartItems={setCartItems} />}
         />
       </Routes>
+      <ToastContainer
+        position="bottom-right"
+        autoClose={2300}
+        hideProgressBar
+        newestOnTop
+        // closeOnClick
+        pauseOnHover
+        theme="light"
+      />
     </>
   );
 }
